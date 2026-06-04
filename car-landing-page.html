@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELO | Next Generation Automobiles</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --red: #E8001D;
+      --black: #080808;
+      --dark: #111111;
+      --card-bg: #161616;
+      --border: rgba(255, 255, 255, 0.07);
+      --text-dim: #888;
+      --white: #f5f5f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Cursor */
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9998;
+      pointer-events: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(232, 0, 29, .4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s;
+    }
+
+    body:has(a:hover) #cursor,
+    body:has(button:hover) #cursor {
+      width: 20px;
+      height: 20px;
+    }
+
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* NAVBAR */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 22px 0;
+      transition: background .4s, padding .4s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(8, 8, 8, .9);
+      backdrop-filter: blur(20px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 6px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--red);
+    }
+
+    .nav-link-custom {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color .25s;
+      position: relative;
+    }
+
+    .nav-link-custom::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--red);
+      transition: width .3s;
+    }
+
+    .nav-link-custom:hover {
+      color: var(--white);
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 8px 24px;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 0;
+      transition: background .25s, transform .2s;
+    }
+
+    .btn-nav:hover {
+      background: #ff1a33;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80');
+      background-size: cover;
+      background-position: center 60%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(8, 8, 8, .92) 0%, rgba(8, 8, 8, .75) 50%, rgba(8, 8, 8, .3) 100%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 11vw, 9rem);
+      line-height: .92;
+      letter-spacing: 3px;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero-title .line-red {
+      color: var(--red);
+    }
+
+    .hero-title .line-outline {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .3);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(.9rem, 1.5vw, 1.05rem);
+      color: rgba(245, 245, 240, .75);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .btn-hero-primary {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 0;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-hero-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .15), transparent);
+      transition: left .5s;
+    }
+
+    .btn-hero-primary:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232, 0, 29, .4);
+    }
+
+    .btn-hero-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-hero-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 16px 40px;
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 0;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-hero-ghost:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .hero-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .hero-stat-num span {
+      color: var(--red);
+    }
+
+    .hero-stat-label {
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .hero-divider {
+      width: 1px;
+      background: rgba(255, 255, 255, .12);
+      align-self: stretch;
+    }
+
+    .scroll-ind {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: .65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0)
+      }
+
+      100% {
+        opacity: 0;
+        transform: scaleY(0) translateY(20px)
+      }
+    }
+
+    /* MARQUEE */
+    .marquee-strip {
+      background: var(--red);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-inner span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: rgba(0, 0, 0, .55);
+      margin: 0 30px;
+    }
+
+    .marquee-inner span.acc {
+      color: rgba(0, 0, 0, .88);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* SECTION COMMONS */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      color: var(--text-dim);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+
+    /* MODELS */
+    #models {
+      background: var(--dark);
+    }
+
+    .model-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+      cursor: none;
+      height: 100%;
+    }
+
+    .model-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(232, 0, 29, .35);
+      box-shadow: 0 20px 60px rgba(232, 0, 29, .12);
+    }
+
+    .model-card-img {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .model-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+      filter: brightness(.85);
+    }
+
+    .model-card:hover .model-card-img img {
+      transform: scale(1.06);
+      filter: brightness(.95);
+    }
+
+    .model-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--card-bg) 0%, rgba(22, 22, 22, .3) 60%, transparent 100%);
+    }
+
+    .model-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: var(--red);
+      color: #fff;
+      font-size: .65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 4px 12px;
+    }
+
+    .model-card-body {
+      padding: 24px;
+    }
+
+    .model-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+
+    .model-type {
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .model-specs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .model-spec-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .model-spec-key {
+      font-size: .65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .model-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .model-price strong {
+      color: var(--white);
+      font-size: 1.5rem;
+    }
+
+    .btn-card {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      padding: 10px 24px;
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 0;
+      transition: all .25s;
+      cursor: none;
+    }
+
+    .btn-card:hover {
+      border-color: var(--red);
+      color: var(--white);
+      background: rgba(232, 0, 29, .08);
+    }
+
+    /* LEGENDARY GALLERY */
+    #gallery {
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 4px;
+    }
+
+    .g-item {
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+    }
+
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease, filter .5s ease;
+      filter: brightness(.7) saturate(.8);
+    }
+
+    .g-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(.9) saturate(1.1);
+    }
+
+    .g-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 8, .85) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .g-item:hover .g-item-overlay {
+      opacity: 1;
+    }
+
+    .g-item-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .4s, transform .4s;
+    }
+
+    .g-item:hover .g-item-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .g-item-label-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .g-item-label-year {
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .g1 {
+      grid-column: 1 / 5;
+      grid-row: 1 / 2;
+    }
+
+    .g2 {
+      grid-column: 5 / 9;
+      grid-row: 1 / 2;
+    }
+
+    .g3 {
+      grid-column: 9 / 13;
+      grid-row: 1 / 3;
+    }
+
+    .g4 {
+      grid-column: 1 / 4;
+      grid-row: 2 / 3;
+    }
+
+    .g5 {
+      grid-column: 4 / 9;
+      grid-row: 2 / 3;
+    }
+
+    .gallery-red-strip {
+      background: var(--red);
+      height: 3px;
+      margin-bottom: 4px;
+    }
+
+    /* FEATURES */
+    #features {
+      background: var(--dark);
+    }
+
+    .feat-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .feat-icon-wrap::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 20px;
+      height: 20px;
+      border-top: 2px solid var(--red);
+      border-left: 2px solid var(--red);
+    }
+
+    .feat-icon-wrap svg {
+      width: 24px;
+      height: 24px;
+      color: var(--red);
+    }
+
+    .feat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: -10px;
+      display: block;
+    }
+
+    .feat-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .feat-desc {
+      font-size: .9rem;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+
+    /* HERITAGE STRIP */
+    #heritage {
+      background: var(--black);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .heritage-scroll {
+      display: flex;
+      gap: 3px;
+      animation: hScroll 30s linear infinite;
+      width: max-content;
+    }
+
+    .heritage-scroll:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes hScroll {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .heritage-item {
+      width: 340px;
+      height: 200px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .heritage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(40%) brightness(.7);
+      transition: filter .4s;
+    }
+
+    .heritage-item:hover img {
+      filter: grayscale(0%) brightness(.9);
+    }
+
+    .heritage-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    /* SHOWCASE */
+    #showcase {
+      background: linear-gradient(135deg, #0e0e0e 0%, #080808 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-bg-text {
+      position: absolute;
+      bottom: -60px;
+      right: -20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      color: rgba(255, 255, 255, .02);
+      letter-spacing: 4px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .showcase-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      filter: brightness(.8);
+    }
+
+    .showcase-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    .spec-bar-wrap {
+      margin-bottom: 24px;
+    }
+
+    .spec-bar-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .spec-bar-name {
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .spec-bar-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .spec-bar-track {
+      height: 2px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .spec-bar-fill {
+      height: 100%;
+      background: var(--red);
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+    }
+
+    .spec-bar-fill::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .showcase-big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 12vw, 9rem);
+      line-height: .9;
+      color: var(--white);
+    }
+
+    .showcase-big-unit {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .showcase-big-desc {
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    /* TESTIMONIALS */
+    #testimonials {
+      background: var(--dark);
+    }
+
+    .testi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 36px;
+      position: relative;
+      height: 100%;
+      transition: border-color .3s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(232, 0, 29, .25);
+    }
+
+    .testi-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--red);
+      line-height: .6;
+      margin-bottom: 20px;
+      opacity: .45;
+    }
+
+    .testi-text {
+      font-size: .95rem;
+      line-height: 1.9;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+
+    .testi-author-name {
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--white);
+    }
+
+    .testi-author-role {
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .testi-stars {
+      color: var(--red);
+      font-size: .9rem;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    /* CTA */
+    #cta {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0;
+    }
+
+    .cta-bg-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cta-bg-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.18) saturate(.5);
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      letter-spacing: 2px;
+      line-height: .95;
+    }
+
+    .cta-title .red {
+      color: var(--red);
+    }
+
+    .cta-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: .9rem;
+      padding: 14px 0;
+      outline: none;
+      transition: border-color .3s;
+      margin-bottom: 24px;
+    }
+
+    .cta-input::placeholder {
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .cta-input:focus {
+      border-color: var(--red);
+    }
+
+    .btn-cta {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 18px 48px;
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 0;
+      transition: all .3s;
+      width: 100%;
+      cursor: none;
+    }
+
+    .btn-cta:hover {
+      background: #ff1a33;
+      box-shadow: 0 10px 40px rgba(232, 0, 29, .4);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 30px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 6px;
+      color: var(--white);
+    }
+
+    .footer-logo span {
+      color: var(--red);
+    }
+
+    .footer-desc {
+      font-size: .85rem;
+      color: var(--text-dim);
+      line-height: 1.8;
+      max-width: 260px;
+      margin-top: 16px;
+    }
+
+    .footer-heading {
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: .85rem;
+      margin-bottom: 10px;
+      transition: color .25s;
+    }
+
+    .footer-link:hover {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding-top: 28px;
+    }
+
+    .footer-copy {
+      font-size: .75rem;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: .75rem;
+      transition: all .25s;
+      font-weight: 700;
+    }
+
+    .social-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: 220px 220px 220px;
+      }
+
+      .g1 {
+        grid-column: 1 / 4;
+        grid-row: 1 / 2;
+      }
+
+      .g2 {
+        grid-column: 4 / 7;
+        grid-row: 1 / 2;
+      }
+
+      .g3 {
+        grid-column: 1 / 4;
+        grid-row: 2 / 3;
+      }
+
+      .g4 {
+        grid-column: 4 / 7;
+        grid-row: 2 / 3;
+      }
+
+      .g5 {
+        grid-column: 1 / 7;
+        grid-row: 3 / 4;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        cursor: auto;
+      }
+
+      #cursor,
+      #cursor-ring {
+        display: none;
+      }
+
+      .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .hero-stat-num {
+        font-size: 2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px 180px;
+      }
+
+      .g1,
+      .g2,
+      .g3,
+      .g4 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .g5 {
+        grid-column: 1 / 3;
+      }
+
+      .g3 {
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .hero-stats {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero-divider {
+        display: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, 200px);
+      }
+
+      .g1,
+      .g2,
+      .g3,
+      .g4,
+      .g5 {
+        grid-column: 1;
+        grid-row: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a class="nav-logo" href="#">VE<span>L</span>O</a>
+        <div class="d-none d-lg-flex align-items-center gap-4">
+          <a class="nav-link-custom" href="#models">Models</a>
+          <a class="nav-link-custom" href="#gallery">Legacy</a>
+          <a class="nav-link-custom" href="#features">Technology</a>
+          <a class="nav-link-custom" href="#showcase">Performance</a>
+          <a class="nav-link-custom" href="#cta">Contact</a>
+        </div>
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <a href="#cta" class="btn btn-nav">Configure</a>
+        </div>
+        <button class="d-lg-none btn" style="border:1px solid var(--border);padding:6px 10px" id="mobileToggle"
+          aria-label="Menu">
+          <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="19" y2="6" />
+            <line x1="3" y1="12" x2="19" y2="12" />
+            <line x1="3" y1="18" x2="19" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileMenu" style="display:none;padding:20px 0;border-top:1px solid var(--border);margin-top:16px">
+        <a class="nav-link-custom d-block mb-3" href="#models">Models</a>
+        <a class="nav-link-custom d-block mb-3" href="#gallery">Legacy</a>
+        <a class="nav-link-custom d-block mb-3" href="#features">Technology</a>
+        <a class="nav-link-custom d-block mb-3" href="#showcase">Performance</a>
+        <a class="nav-link-custom d-block mb-4" href="#cta">Contact</a>
+        <a href="#cta" class="btn btn-nav">Configure</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="container position-relative" style="z-index:2">
+      <div class="col-lg-6 col-md-8">
+        <div class="hero-tag reveal">2026 Collection</div>
+        <h1 class="hero-title reveal" style="transition-delay:.1s">
+          DRIVE<br><span class="line-red">THE</span><br><span class="line-outline">FUTURE</span>
+        </h1>
+        <p class="hero-sub reveal" style="transition-delay:.2s">Engineered at the intersection of raw power and digital
+          precision. VELO redefines what a supercar can be.</p>
+        <div class="d-flex flex-wrap gap-3 reveal" style="transition-delay:.3s">
+          <a href="#models" class="btn-hero-primary">Explore Models</a>
+          <a href="#showcase" class="btn-hero-ghost">Performance</a>
+        </div>
+        <div class="hero-stats reveal" style="transition-delay:.4s">
+          <div>
+            <div class="hero-stat-num">2.7<span>s</span></div>
+            <div class="hero-stat-label">0–60 mph</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div>
+            <div class="hero-stat-num">780<span>hp</span></div>
+            <div class="hero-stat-label">Peak Power</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div>
+            <div class="hero-stat-num">217<span>+</span></div>
+            <div class="hero-stat-label">Top Speed mph</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind">
+      <div class="scroll-line"></div><span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="acc">VELO AUTOMOBILES</span><span>●</span><span>PRECISION ENGINEERED</span><span>●</span>
+      <span class="acc">ZERO COMPROMISE</span><span>●</span><span>BORN ON TRACK</span><span>●</span>
+      <span class="acc">780 HORSEPOWER</span><span>●</span><span>RACE DNA</span><span>●</span>
+      <span class="acc">LEGENDARY MACHINES</span><span>●</span><span>PURE PERFORMANCE</span><span>●</span>
+      <span class="acc">VELO AUTOMOBILES</span><span>●</span><span>PRECISION ENGINEERED</span><span>●</span>
+      <span class="acc">ZERO COMPROMISE</span><span>●</span><span>BORN ON TRACK</span><span>●</span>
+      <span class="acc">780 HORSEPOWER</span><span>●</span><span>RACE DNA</span><span>●</span>
+      <span class="acc">LEGENDARY MACHINES</span><span>●</span><span>PURE PERFORMANCE</span><span>●</span>
+    </div>
+  </div>
+
+  <!-- MODELS -->
+  <section id="models">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="section-tag">Our Lineup</div>
+          <h2 class="section-title">SELECT YOUR<br>MACHINE</h2>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <p class="section-sub ms-lg-auto">Three distinct expressions of performance. Each one a statement. Choose the
+            one that matches your velocity.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- VELO GT — Ferrari 488 -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="model-card">
+            <div class="model-badge">GT Series</div>
+            <div class="model-card-img">
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=80"
+                alt="VELO GT - Ferrari inspired grand tourer" loading="lazy" />
+            </div>
+            <div class="model-card-body">
+              <div class="model-name">VELO GT</div>
+              <div class="model-type">Grand Tourer</div>
+              <div class="model-specs">
+                <div>
+                  <div class="model-spec-val">550<small style="font-size:.8rem">hp</small></div>
+                  <div class="model-spec-key">Power</div>
+                </div>
+                <div>
+                  <div class="model-spec-val">3.1<small style="font-size:.8rem">s</small></div>
+                  <div class="model-spec-key">0–60</div>        
+                </div>
+                <div>
+                  <div class="model-spec-val">196<small style="font-size:.8rem">mph</small></div>
+                  <div class="model-spec-key">Top Speed</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="model-price">From <strong>$142,000</strong></div>
+                <button class="btn btn-card">Configure</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- VELO R — Lamborghini -->
+        <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.1s">
+          <div class="model-card" style="border-color:rgba(232,0,29,.35)">
+            <div class="model-badge" style="background:#fff;color:var(--red)">Most Popular</div>
+            <div class="model-card-img">
+              <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=700&q=80"
+                alt="VELO R - Sport coupe" loading="lazy" />
+            </div>
+            <div class="model-card-body">
+              <div class="model-name">VELO R</div>
+              <div class="model-type">Sport Coupe</div>
+              <div class="model-specs">
+                <div>
+                  <div class="model-spec-val">780<small style="font-size:.8rem">hp</small></div>
+                  <div class="model-spec-key">Power</div>
+                </div>
+                <div>
+                  <div class="model-spec-val">2.7<small style="font-size:.8rem">s</small></div>
+                  <div class="model-spec-key">0–60</div>
+                </div>
+                <div>
+                  <div class="model-spec-val">217<small style="font-size:.8rem">mph</small></div>
+                  <div class="model-spec-key">Top Speed</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="model-price">From <strong>$218,000</strong></div>
+                <button class="btn btn-card" style="border-color:rgba(232,0,29,.4);color:var(--red)">Configure</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- VELO S — Bugatti/Koenigsegg -->
+        <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.2s">
+          <div class="model-card">
+            <div class="model-badge" style="background:#1a1a1a;border:1px solid #333">Limited · 50 Units</div>
+            <div class="model-card-img">
+              <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=700&q=80" alt="VELO S - Hypercar"
+                loading="lazy" />
+            </div>
+            <div class="model-card-body">
+              <div class="model-name">VELO S</div>
+              <div class="model-type">Hypercar</div>
+              <div class="model-specs">
+                <div>
+                  <div class="model-spec-val">1100<small style="font-size:.8rem">hp</small></div>
+                  <div class="model-spec-key">Power</div>
+                </div>
+                <div>
+                  <div class="model-spec-val">1.9<small style="font-size:.8rem">s</small></div>
+                  <div class="model-spec-key">0–60</div>
+                </div>
+                <div>
+                  <div class="model-spec-val">248<small style="font-size:.8rem">mph</small></div>
+                  <div class="model-spec-key">Top Speed</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="model-price">From <strong>$580,000</strong></div>
+                <button class="btn btn-card">Inquire</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGENDARY GALLERY -->
+  <section id="gallery" style="padding:80px 0">
+    <div class="container mb-5">
+      <div class="row align-items-end">
+        <div class="col-lg-6 reveal-left">
+          <div class="section-tag">The Icons</div>
+          <h2 class="section-title">LEGENDARY<br>MACHINES</h2>
+        </div>
+        <div class="col-lg-5 ms-lg-auto reveal-right">
+          <p class="section-sub">From Maranello to Stuttgart, from Wolfsburg to Crewe — the cars that defined automotive
+            legend, and the spirit that drives VELO forward.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-red-strip" style="width:100%"></div>
+    <div class="gallery-grid reveal">
+      <div class="g-item g1">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80"
+          alt="Ferrari classic legendary car" />
+        <div class="g-item-overlay"></div>
+        <div class="g-item-label">
+          <div class="g-item-label-name">FERRARI 458</div>
+          <div class="g-item-label-year">Italia · 2010</div>
+        </div>
+      </div>
+      <div class="g-item g2">
+        <img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=700&q=80"
+          alt="Lamborghini legendary supercar" />
+        <div class="g-item-overlay"></div>
+        <div class="g-item-label">
+          <div class="g-item-label-name">LAMBORGHINI HURACÁN</div>
+          <div class="g-item-label-year">Performante · 2017</div>
+        </div>
+      </div>
+      <div class="g-item g3">
+        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=700&q=80"
+          alt="Porsche 911 legendary sports car" />
+        <div class="g-item-overlay"></div>
+        <div class="g-item-label">
+          <div class="g-item-label-name">PORSCHE 911 GT3</div>
+          <div class="g-item-label-year">RS · 2023</div>
+        </div>
+      </div>
+      <div class="g-item g4">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700&q=80"
+          alt="Classic sports car legendary machine" />
+        <div class="g-item-overlay"></div>
+        <div class="g-item-label">
+          <div class="g-item-label-name">MCLAREN 720S</div>
+          <div class="g-item-label-year">Spider · 2019</div>
+        </div>
+      </div>
+      <div class="g-item g5">
+        <img src="https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=900&q=80"
+          alt="Bugatti Aston Martin luxury hypercar" />
+        <div class="g-item-overlay"></div>
+        <div class="g-item-label">
+          <div class="g-item-label-name">ASTON MARTIN DB11</div>
+          <div class="g-item-label-year">AMR · 2018</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-red-strip" style="width:100%"></div>
+  </section>
+
+  <!-- HERITAGE STRIP -->
+  <section id="heritage" style="padding:60px 0">
+    <div class="container mb-4 reveal">
+      <div class="section-tag">Heritage</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem)">A CENTURY OF SPEED</h2>
+    </div>
+    <div style="overflow:hidden">
+      <div class="heritage-scroll">
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&q=75"
+            alt="Red sports car heritage" />
+          <div class="heritage-caption">VELO 1965 · PROTOTYPE</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=500&q=75"
+            alt="Classic car heritage museum" />
+          <div class="heritage-caption">VELO 1972 · GT SERIES I</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?w=500&q=75"
+            alt="Vintage racing car heritage" />
+          <div class="heritage-caption">VELO 1988 · RACING EDITION</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=500&q=75"
+            alt="Sports car 90s heritage" />
+          <div class="heritage-caption">VELO 1998 · SERIES III</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?w=500&q=75"
+            alt="Modern sports car heritage" />
+          <div class="heritage-caption">VELO 2010 · REBORN</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&q=75"
+            alt="Hypercar heritage 2020" />
+          <div class="heritage-caption">VELO 2020 · HYPERCAR ERA</div>
+        </div>
+        <!-- duplicate for infinite loop -->
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&q=75"
+            alt="Red sports car heritage" />
+          <div class="heritage-caption">VELO 1965 · PROTOTYPE</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=500&q=75"
+            alt="Classic car heritage museum" />
+          <div class="heritage-caption">VELO 1972 · GT SERIES I</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?w=500&q=75"
+            alt="Vintage racing car heritage" />
+          <div class="heritage-caption">VELO 1988 · RACING EDITION</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=500&q=75"
+            alt="Sports car 90s heritage" />
+          <div class="heritage-caption">VELO 1998 · SERIES III</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?w=500&q=75"
+            alt="Modern sports car heritage" />
+          <div class="heritage-caption">VELO 2010 · REBORN</div>
+        </div>
+        <div class="heritage-item">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&q=75"
+            alt="Hypercar heritage 2020" />
+          <div class="heritage-caption">VELO 2020 · HYPERCAR ERA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-5 reveal-left">
+          <div class="section-tag">Innovation</div>
+          <h2 class="section-title">BEYOND<br>ENGINEERING</h2>
+          <p class="section-sub">Every component is engineered for a single purpose: to make the extraordinary feel
+            effortless.</p>
+        </div>
+      </div>
+      <div class="row g-0">
+        <div class="col-lg-3 col-md-6 reveal" style="padding:40px 32px;border:1px solid var(--border)">
+          <div class="feat-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+          </div>
+          <span class="feat-num">01</span>
+          <div class="feat-title">Adaptive Aerodynamics</div>
+          <p class="feat-desc">Active aero surfaces respond in real-time, generating up to 1,200 lbs of downforce at
+            speed.</p>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal"
+          style="transition-delay:.1s;padding:40px 32px;border:1px solid var(--border);border-left:none">
+          <div class="feat-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <span class="feat-num">02</span>
+          <div class="feat-title">Twin-Turbo V8</div>
+          <p class="feat-desc">4.0L twin-turbocharged flat-plane crank V8 producing 780 bhp at 8,500 RPM.</p>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal"
+          style="transition-delay:.2s;padding:40px 32px;border:1px solid var(--border);border-left:none">
+          <div class="feat-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <span class="feat-num">03</span>
+          <div class="feat-title">VELO Neural HMI</div>
+          <p class="feat-desc">AI-powered cockpit learns your preferences and predictively adapts across every drive
+            mode.</p>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal"
+          style="transition-delay:.3s;padding:40px 32px;border:1px solid var(--border);border-left:none">
+          <div class="feat-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <span class="feat-num">04</span>
+          <div class="feat-title">Carbon Tub Chassis</div>
+          <p class="feat-desc">Full monocoque carbon fiber tub weighing just 88 kg, with titanium roll cage integration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase">
+    <div class="showcase-bg-text">VELO</div>
+    <div class="container position-relative" style="z-index:1">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="section-tag">Performance Data</div>
+          <h2 class="section-title mb-4">RAW<br>NUMBERS</h2>
+          <div class="spec-bar-wrap">
+            <div class="spec-bar-header"><span class="spec-bar-name">Acceleration (0–60 mph)</span><span
+                class="spec-bar-val">2.7s</span></div>
+            <div class="spec-bar-track">
+              <div class="spec-bar-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="spec-bar-wrap">
+            <div class="spec-bar-header"><span class="spec-bar-name">Braking (60–0 mph)</span><span
+                class="spec-bar-val">94 ft</span></div>
+            <div class="spec-bar-track">
+              <div class="spec-bar-fill" data-width="88"></div>
+            </div>
+          </div>
+          <div class="spec-bar-wrap">
+            <div class="spec-bar-header"><span class="spec-bar-name">Lateral G-Force</span><span
+                class="spec-bar-val">1.6 g</span></div>
+            <div class="spec-bar-track">
+              <div class="spec-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="spec-bar-wrap">
+            <div class="spec-bar-header"><span class="spec-bar-name">Nürburgring Lap</span><span
+                class="spec-bar-val">6:41</span></div>
+            <div class="spec-bar-track">
+              <div class="spec-bar-fill" data-width="92"></div>
+            </div>
+          </div>
+          <div class="spec-bar-wrap">
+            <div class="spec-bar-header"><span class="spec-bar-name">Power-to-Weight Ratio</span><span
+                class="spec-bar-val">596 hp/t</span></div>
+            <div class="spec-bar-track">
+              <div class="spec-bar-fill" data-width="97"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <div class="showcase-img-wrap mb-4">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=900&q=80"
+              alt="VELO supercar performance on road" loading="lazy" />
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <div style="padding:24px;border:1px solid var(--border)">
+                <div class="showcase-big-num" style="font-size:3.5rem">780</div>
+                <div class="showcase-big-unit">BHP</div>
+                <div class="showcase-big-desc">Peak Power</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="padding:24px;border:1px solid var(--border)">
+                <div class="showcase-big-num" style="font-size:3.5rem">620</div>
+                <div class="showcase-big-unit">LB·FT</div>
+                <div class="showcase-big-desc">Max Torque</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="padding:24px;border:1px solid var(--border)">
+                <div class="showcase-big-num" style="font-size:3.5rem">1.31</div>
+                <div class="showcase-big-unit">T</div>
+                <div class="showcase-big-desc">Kerb Weight</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="padding:24px;border:1px solid var(--border);background:var(--red)">
+                <div class="showcase-big-num" style="font-size:3.5rem;color:#fff">217</div>
+                <div class="showcase-big-unit" style="color:rgba(255,255,255,.7)">MPH</div>
+                <div class="showcase-big-desc" style="color:rgba(255,255,255,.6)">Top Speed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" style="background:var(--dark)">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <div class="section-tag d-inline-flex">Owner Stories</div>
+        <h2 class="section-title">WHAT OWNERS<br>SAY</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-quote">"</div>
+            <p class="testi-text">The VELO R is not just a car, it's a dialogue between machine and driver that I've
+              never experienced anywhere else. Every input, every response — it's flawless.</p>
+            <div>
+              <div class="testi-author-name">Alessandro M.</div>
+              <div class="testi-author-role">VELO R Owner · Milan</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.1s">
+          <div class="testi-card" style="border-color:rgba(232,0,29,.25)">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-quote">"</div>
+            <p class="testi-text">I've owned three hypercars. The VELO S makes them all feel like prototypes. It's the
+              only car I've driven that feels like it was built specifically for me.</p>
+            <div>
+              <div class="testi-author-name">Claire D.</div>
+              <div class="testi-author-role">VELO S Owner · Monaco</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.2s">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Three years with my VELO GT and it still surprises me. The engineering depth is
+              staggering — every time I push it, it pushes back in the most rewarding way.</p>
+            <div>
+              <div class="testi-author-name">Hiroki T.</div>
+              <div class="testi-author-role">VELO GT Owner · Tokyo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-bg-img">
+      <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=1800&q=80"
+        alt="Luxury sports car background" />
+    </div>
+    <div class="container position-relative" style="z-index:1">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="section-tag">Get Started</div>
+          <h2 class="cta-title">BEGIN<br>YOUR<br><span class="red">JOURNEY</span></h2>
+          <p class="section-sub mt-4">Book a private configuration session with a VELO specialist. Zero pressure, pure
+            passion.</p>
+        </div>
+        <div class="col-lg-5 ms-lg-auto reveal-right">
+          <input type="text" class="cta-input" placeholder="Full Name" />
+          <input type="email" class="cta-input" placeholder="Email Address" />
+          <select class="cta-input" style="background:#111;color:var(--text-dim);-webkit-appearance:none">
+            <option style="background:#111">Select Model Interest</option>
+            <option style="background:#111">VELO GT — Grand Tourer</option>
+            <option style="background:#111">VELO R — Sport Coupe</option>
+            <option style="background:#111">VELO S — Hypercar</option>
+          </select>
+          <button class="btn btn-cta"
+            onclick="this.textContent='Request Sent ✓';this.style.background='#0a7a30';setTimeout(()=>{this.textContent='Request a Session';this.style.background=''},3000)">Request
+            a Session</button>
+          <p style="font-size:.75rem;color:var(--text-dim);margin-top:16px">Your information is always private. No spam,
+            ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-logo">VE<span>L</span>O</div>
+          <p class="footer-desc">Built at the edge of what's possible. VELO automobiles are engineered for those who
+            demand everything.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Models</div>
+          <a class="footer-link" href="#">VELO GT</a>
+          <a class="footer-link" href="#">VELO R</a>
+          <a class="footer-link" href="#">VELO S</a>
+          <a class="footer-link" href="#">Heritage</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Company</div>
+          <a class="footer-link" href="#">About</a>
+          <a class="footer-link" href="#">Careers</a>
+          <a class="footer-link" href="#">Press</a>
+          <a class="footer-link" href="#">Sustainability</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Experience</div>
+          <a class="footer-link" href="#">Test Drive</a>
+          <a class="footer-link" href="#">Configurator</a>
+          <a class="footer-link" href="#">Track Days</a>
+          <a class="footer-link" href="#">Ownership</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Legal</div>
+          <a class="footer-link" href="#">Privacy</a>
+          <a class="footer-link" href="#">Terms</a>
+          <a class="footer-link" href="#">Cookies</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <p class="footer-copy">© 2025 VELO Automobiles. All rights reserved.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#" aria-label="Instagram">IG</a>
+          <a class="social-btn" href="#" aria-label="Twitter">X</a>
+          <a class="social-btn" href="#" aria-label="YouTube">YT</a>
+          <a class="social-btn" href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let rx = 0, ry = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px'; });
+    (function animRing() { rx += (cx - rx) * .12; ry += (cy - ry) * .12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); })();
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      const m = document.getElementById('mobileMenu');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').style.display = 'none'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => io.observe(el));
+
+    // Spec bars
+    const barObs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.width + '%'; barObs.unobserve(e.target); } }), { threshold: .3 });
+    document.querySelectorAll('.spec-bar-fill').forEach(b => barObs.observe(b));
+
+    // Hero stat counters
+    function animCount(el, target, suffix, dur) {
+      let s = 0; const step = target / (dur / 16);
+      const t = setInterval(() => { s = Math.min(s + step, target); el.innerHTML = (Number.isInteger(target) ? Math.round(s) : s.toFixed(1)) + '<span>' + suffix + '</span>'; if (s >= target) clearInterval(t); }, 16);
+    }
+    const heroObs = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = document.querySelectorAll('.hero-stat-num');
+        setTimeout(() => animCount(nums[0], 2.7, 's', 1200), 600);
+        setTimeout(() => animCount(nums[1], 780, 'hp', 1000), 750);
+        setTimeout(() => animCount(nums[2], 217, '+', 900), 900);
+        heroObs.disconnect();
+      }
+    }), { threshold: .5 });
+    if (document.querySelector('.hero-stats')) heroObs.observe(document.querySelector('.hero-stats'));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }));
+  </script>
+</body>
+
+</html>
